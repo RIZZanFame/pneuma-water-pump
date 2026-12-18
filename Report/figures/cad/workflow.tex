@@ -1,0 +1,9 @@
+\begin{tikzpicture}[font=\footnotesize,>={Latex[length=1.8mm]},
+  flowstep/.style={draw=ProjectNavy,fill=ProjectNavy!6,rounded corners=1.5pt,align=center,text width=24mm,minimum height=12.5mm,inner sep=2pt},
+  back/.style={draw=ProjectRed,->,line width=.8pt},note/.style={text=PumpInk,align=center,fill=white,inner sep=1.5pt}]
+\foreach \n/\x/\t in {a/0/{\textbf{Sizing}\\bores and stroke},b/31/{\textbf{Part models}\\12 parts, one axis},c/62/{\textbf{Assembly}\\22 items, exploded view},d/93/{\textbf{Drawings}\\cap, rod, assembly},e/124/{\textbf{FEA and CAM}\\rod, piston, cap}}
+  \node[flowstep] (\n) at (\x mm,0) {\t};
+\foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[->,ProjectNavy,line width=.8pt] (\u) -- (\v);
+\draw[back] (c.north) -- ++(0,6mm) -| (b.north) node[note,pos=.25] {missing cap seal added (item 21)};
+\draw[back] (e.south) -- ++(0,-7mm) -| (b.south) node[note,pos=.25] {glands, tee thread, vent, seat levels, bore finishing};
+\end{tikzpicture}

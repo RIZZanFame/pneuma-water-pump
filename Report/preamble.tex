@@ -1,0 +1,79 @@
+% XeLaTeX source (TeX Live 2026 or Tectonic).
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+\IfFileExists{texgyretermes-math.otf}{\setmathfont{texgyretermes-math.otf}}{\setmathfont{latinmodern-math.otf}}
+\setmonofont{lmmono10-regular.otf}[ItalicFont=lmmono10-italic.otf,Scale=0.95]
+
+\usepackage[a4paper,top=25mm,bottom=25mm,left=28mm,right=25mm,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,multicol,pdflscape}
+\usepackage{setspace,indentfirst,caption,xcolor,titlesec,fancyhdr,enumitem,listings,textcomp}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ProjectNavy}{HTML}{1B365D}
+\definecolor{ProjectRed}{HTML}{9B1C31}
+\definecolor{PumpInk}{HTML}{1D303D}
+\definecolor{PumpAir}{HTML}{24527B}
+\definecolor{PumpWater}{HTML}{006D70}
+\definecolor{PumpMuted}{HTML}{506273}
+\definecolor{PumpPaper}{HTML}{F3F7F8}
+\definecolor{PumpRule}{HTML}{CAD6DC}
+
+\setstretch{1.38}
+\setlength{\parindent}{1.8em}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setlist{itemsep=0pt,parsep=0pt,topsep=3pt,leftmargin=2.1em}
+
+\titleformat{\section}{\Large\bfseries\color{ProjectNavy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{17pt plus 4pt minus 2pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{6pt}
+
+\captionsetup{font={small,it},labelfont=bf,labelsep=period,justification=centering,singlelinecheck=true}
+\captionsetup[figure]{position=bottom,skip=6pt}
+\captionsetup[table]{position=top,skip=6pt}
+
+\graphicspath{{figures/}{../CAD/2D drawing/}{../CAD/}}
+
+\newcommand{\dia}{Ø}
+\newcommand{\reporttitle}{CAD and Digital Manufacturing of a Pneumatic Water Pump}
+\newcommand{\studentname}{Rizzolio Matteo}
+\newcommand{\studentid}{2456368}
+\newcommand{\frontheading}[1]{\phantomsection\addcontentsline{toc}{section}{#1}\markboth{#1}{#1}%
+  \begin{center}\Large\bfseries\color{ProjectNavy}#1\end{center}}
+
+\lstdefinestyle{nc}{basicstyle=\ttfamily\fontsize{8pt}{9.2pt}\selectfont,columns=fullflexible,keepspaces=true,
+  breaklines=false,frame=leftline,framerule=0.3pt,rulecolor=\color{PumpMuted},xleftmargin=4pt,showstringspaces=false,
+  aboveskip=4pt,belowskip=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Digital Technology in MME}
+\fancyhead[R]{\small Pneumatic Water Pump}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=ProjectNavy,bookmarksnumbered=true,unicode=true]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_\do\/\do\.}
+\hypersetup{pdftitle={\reporttitle},pdfauthor={Rizzolio Matteo (2456368)},
+  pdfsubject={Digital Technology in MME (040510), course project report},
+  pdfkeywords={pneumatic water pump, pressure intensifier, CAD, finite element analysis, CAM}}

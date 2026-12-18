@@ -1,0 +1,17 @@
+\section{Introduction}
+\label{sec:introduction}
+The two water caps look identical in the assembly because they are the same part. That seemed convenient. I could machine both from identical stainless steel blanks, using one drawing and one set of tools. The problem became clear when I looked at what goes through the centre of each cap.
+
+At one end, a 21~mm rod has to slide through the bore on every stroke. At the other, the threaded fitting in Figure~\ref{fig:tee} has to stay in place under water pressure. In SOLIDWORKS I could centre the fitting in the bore and seat it against the cap. In the workshop I would have had no thread to screw it into.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=74mm]{figures/cad/smc-tee.pdf}
+\caption[Water connection on the outlet cap]{SMC KQB2T branch tee. The two tube connections serve the inlet and delivery lines. The threaded end faces the cap. Photograph and drawing from SMC \cite[p.~260]{smc_kqb2}.}\label{fig:tee}
+\end{figure}
+
+The pump also puts more pressure on that fitting than the air supply alone suggests. The larger air piston drives a smaller water piston. With the outlet closed, 0.60~MPa of air can ideally produce 1.35~MPa of water pressure. The selected tee is rated to 1.0~MPa \cite{smc_kqb2}. A threaded cap would solve only one of the two problems.
+
+For this course project \cite{handout}, I modelled the pump and prepared the drawings in SOLIDWORKS. I chose the actuating rod for finite element analysis (FEA) because it carries the full force in both directions. For computer-aided manufacturing (CAM), I chose the guide cap because the barrel, seal and rod all have to line up after machining. I used the posted numerical control (NC) programme to check the dimensions the tools would leave.
+
+All pressures are gauge values unless stated otherwise. Appendix~\ref{app:drawings} contains the drawings, Appendix~\ref{app:files} lists the project files and Appendix~\ref{app:nc} gives the full programme.

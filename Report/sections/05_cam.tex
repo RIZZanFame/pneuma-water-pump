@@ -1,0 +1,116 @@
+\section{CAM and NC programme}
+\label{sec:cam}
+\subsection{Toolpaths and machining time}
+I planned to machine the three concentric features of the AISI~304 guide cap in one setup. Every time the part comes out of the vice, the next operation depends on how accurately I can centre it again. The CAM tree is in \texttt{CAD/Front\&Rear water pump cap.SLDPRT}. I used the three-axis tutorial post with a FANUC-type control. Appendix~\ref{app:nc} reads programme \texttt{O0001} from the file posted on 15~December. It contains 297 numbered blocks, 14 programmed operations and nine tools. The first work coordinate system (\texttt{G54}) places the origin at the centre of the finished rear face. The seat side finishes at $Z=25$~mm. Block N261 selects \texttt{G55} for the rear chamfers.
+
+I calculated the cutting speeds and programmed times in Table~\ref{tab:ops} using
+\begin{equation}
+v_c=\frac{\pi D n}{1000},\qquad T_m=\sum_i\frac{L_i}{v_{f,i}}+\sum_j t_{{\rm dwell},j}.
+\label{eq:cutting}
+\end{equation}
+The tool diameter $D$ is in mm, $n$ in r/min and $v_f$ in mm/min. I assume feed per minute because the file contains no explicit \texttt{G94}. The script \texttt{nc\_checks.py} sums straight lengths and arc lengths $r|\Delta\theta|$, including full circles when the end point is omitted. For drilling cycles it counts the distance from the \texttt{R} plane to the final depth once per hole. For example, Operation~6 contributes $4[28-(-3)]/51.12=2.426$~min. With \texttt{P1000} interpreted as one second, the two four-hole dwell cycles add eight seconds. The total is $43.4659+8/60=43.5992$~min. It excludes peck re-entry, rapid travel, acceleration, tool changes and handling. Operation~3 accounts for 34\,\% of that time.
+
+\begin{table}[htbp]
+\centering
+\caption[Operations of the posted programme O0001]{Programme \texttt{O0001}, posted on 15~December 2026. CRB = carbide, HSS = high-speed steel. The setup sheet does not state a material for the T16 and T18 jobber drills. Feeds are in mm/min and times in minutes.}\label{tab:ops}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{35mm}rrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Op.} & \textbf{Operation} & \textbf{Tool} & $n$ & $v_c$ & $v_f$ & $T_m$ & \textbf{End point}\\
+ & & & r/min & m/min & mm/min & min & \\\midrule
+1 & Face mill top & T12 \dia50 face mill & 650 & 102.1 & 867 & 3.27 & $Z$ 25, five passes\\
+2 & Outer chamfer & T11 \dia5 countersink, HSS & 1552 & 24.4 & 173 & 1.73 & $Z$ 24\\
+3 & Rough \dia60 seat & T05 \dia20 end mill, CRB & 756 & 47.5 & 53.8 & 14.86 & $Z$ 15\\
+4 & Seat profile and R1 & T19 \dia25 R1 hog nose, CRB & 605 & 47.5 & 60.0 & 3.66 & $Z$ 15, \texttt{G41 D39}\\
+5 & Spot four holes & T15 \dia10 spot drill, CRB & 1833 & 57.6 & 79.2 & 0.37 & $Z$ 22.03\\
+6 & Drill 4 $\times$ \dia6.6 & T16 \dia6.6 jobber drill & 720 & 14.9 & 51.12 & 2.43 & $Z$ $-3.0$, peck 2\\
+7 & Countersink four holes & T17 \dia12 spot drill, CRB & 1528 & 57.6 & 66.0 & 0.45 & $Z$ 21.675\\
+8 & Spot centre & T15 \dia10 spot drill, CRB & 3000 & 94.2 & 200 & 0.10 & $Z$ 14.2\\
+9 & Drill \dia19 pilot & T18 \dia19 jobber drill & 250 & 14.9 & 38.0 & 0.92 & $Z$ 0.017, peck 10\\
+10 & Seal housing & T05 \dia20 end mill, CRB & 756 & 47.5 & 53.8 & 5.45 & $Z$ 5.47, \dia35.00\\
+11 & Upper bore path & T03 \dia12 end mill, CRB & 1495 & 56.4 & 53.2 & 2.94 & $Z$ 5.47, air cut\\
+12 & Bore through & T03 \dia12 end mill, CRB & 1495 & 56.4 & 53.2 & 5.18 & $Z$ $-4.53$, \dia20.80\\
+13 & Rear outer chamfer & T11 \dia5 countersink, HSS & 1552 & 24.4 & 173 & 1.73 & \texttt{G55}, $Z$ $-1.0$\\
+14 & Rear bore chamfer & T11 \dia5 countersink, HSS & 1552 & 24.4 & 173 & 0.50 & \texttt{G55}, $Z$ $-0.35$\\\midrule
+\multicolumn{6}{@{}l}{\textbf{Total feed and dwell time}} & \textbf{43.60} & \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{From the drawing to the posted coordinates}
+The cap has three concentric diameters. I checked each by adding the tool radius to the programmed orbit radius. For the \dia60 seat, T19 follows a 17.50~mm radius at $Z=15$ (N130--N132). The nominal diameter is $2(17.50+12.50)=60.00$~mm provided \texttt{D39} contributes zero effective wear correction. The path already contains the tool radius. The control's compensation convention and register value must be verified. With the origin at the finished rear face, the endpoint at $Z=15$ gives a $25-15=10.00$~mm seat depth. To target the drawing's 9.90~mm nominal depth I would set the floor at $Z=15.10$.
+
+T05 follows a 7.50~mm radius in N199--N209. It reaches $2(7.50+10)=35.00$~mm at $Z=5.47$, leaving no deliberate radial stock for a separate finish cut. The drawing allows only 35.000 to 35.010~mm. With the revised seat floor at $Z=15.10$, the 9.53~mm housing depth ends at $Z=5.57$, not $Z=5.47$. The posted levels therefore leave a 5.47~mm guide instead of the drawing's 5.57~mm. A nominal toolpath at the lower diameter limit also offers no margin for tool runout or wear. A finishing strategy must first reserve stock in the roughing pass.
+
+Operation~11 repeats a smaller orbit in the same pocket. Its outside radius is $4.25+6=10.25$~mm and its lowest level is $Z=5.47$. Operation~10 has already cleared a radius of 17.50~mm to that level. The cutter spends 2.94~min passing through a pocket that is already empty. Omitting that operation would bring the estimated feed and dwell time down to 40.66~min. The next operation reaches $2(4.40+6)=20.80$~mm through the guide (N236, N243 and N250), leaving $(21.00-20.80)/2=0.10$~mm per side for reaming.
+
+For the four \dia6.6 holes, N156 gives \texttt{G98 G83 Z-3. Q2. R28. F51.12}. A 118$^\circ$ point has height $3.3/\tan59^\circ=1.98$~mm. Full diameter reaches $Z=-1.02$, beyond the finished rear face. By contrast, the \dia19 pilot ends at $Z=+0.017$ (N189). Only the later milling operation breaks through the centre.
+
+\subsection{Comparison with the drawing}
+\label{sec:check}
+Table~\ref{tab:left} compares the nominal swept geometry with the drawing. A commanded diameter alone cannot demonstrate a tolerance or a surface finish.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Geometry left by the posted programme]{Geometry left by the posted programme compared with the drawing.}\label{tab:left}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}p{34mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Feature} & \textbf{Drawing} & \textbf{NC geometry} & \textbf{Next step}\\\midrule
+Barrel seat & \dia60 $+0.02/0$, 9.90 deep & \dia60.00 nominal, 10.00 deep & Seat floor at $Z$ 15.10, check wear offset\\
+Seal housing & \dia35 $+0.01/0$, 9.53 deep & \dia35.00 nominal, to $Z$ 5.47 & Move floor to $Z$ 5.57, finish and gauge\\
+Guide bore & \dia21 H7, $Ra$ 0.8 & \dia20.80 & 0.10~mm per side, reaming to H7\\
+Tie-bar holes & \dia6.6 through & Drill tip to $Z$ $-3.0$, cut through & Deburr, gauge\\
+Rear face & $Z$ 0, $Ra$ 3.2 & Not machined & Facing in Setup~2\\
+Four sides & 70 $\times$ 70 & Not machined & Squaring before this programme\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Stock.} The programme faces five levels from $Z=29$ to $Z=25$. A starting height of 30~mm above the work origin would give five 1~mm cuts. The setup sheet states 25.4~mm and the supplied STL is a plain $70\times70\times25$~mm block. Neither establishes the stock used in the simulation. Figure~\ref{fig:setups} proposes a 32~mm blank from $Z=-2$ to $Z=30$. The drill tip at $-3$ and the end mill at $-4.53$ extend 1.00 and 2.53~mm below that blank. Both paths need clearance in the fixture.
+
+\emph{Entry.} N95 plunges the \dia20 mill from $Z=27.5$ to $15.25$. This is 9.75~mm into the faced stock. The \dia19 pilot comes later and would be smaller than the mill even if moved earlier. A centre-cutting tool and a verified entry strategy are needed because AISI~304 work-hardens when the tool rubs \cite{kalpakjian}.
+
+\emph{Drilling.} At 720 and 250~r/min, the \dia6.6 and \dia19 drills both run at 14.9~m/min. The posted feeds give $51.12/720=0.071$ and $38/250=0.152$~mm/rev. The Haas cobalt and carbide charts provide a comparison for stainless steel \cite{haasco,haascrb}. The setup sheet does not identify the drill grades, so the charts cannot validate these tools.
+
+\emph{Reversal.} The change from \texttt{G54} to \texttt{G55} changes the coordinate reference. There is no \texttt{M00} or \texttt{M01} between the setups. The post therefore provides no programmed pause for turning and locating the cap. I would separate the two setups and verify the rear zero independently. A second issue is the entry at N285. The tool descends to $Z=-0.35$ at radius $\sqrt{12.366^2+2.784^2}=12.68$~mm, outside the 10.50~mm finished bore radius. On a continuous rear face this can score the surface before the chamfer begins. The rear approach needs a stock-removal check.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.48\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/cam/screen-face.jpg}\\{\footnotesize (a) Face Mill1, T12 \dia50}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/cam/screen-bore.jpg}\\{\footnotesize (b) T03 \dia12 in the central pocket}
+\end{minipage}\\[3pt]
+\begin{minipage}[t]{.48\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/cam/screen-rear.jpg}\\{\footnotesize (c) Contour Mill7, rear chamfer with \texttt{G55}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/cam/screen-finished.jpg}\\{\footnotesize (d) Final simulated state after Contour Mill7}
+\end{minipage}
+\caption[Frames from the machining simulation]{SOLIDWORKS CAM toolpath simulation from the submitted 22.8~s recording. The cutter approaches the rear face from below in the virtual setup. No vice or clamps appear in the simulation.}\label{fig:video}
+\end{figure}
+
+\subsection{Proposed finishing sequence}
+\label{sec:process-plan}
+Figure~\ref{fig:video} shows the native toolpath playback. This checks the CAM motions, while Table~\ref{tab:route} lists the additional steps needed to produce the part. I would first reconcile the stock, target the nominal seat and housing depths, remove Operation~11 and revise the entry paths. The CAM tree treats the guide as a circular pocket. The reaming operation produced no toolpath, so there is no T20 cycle in the file. I would define the guide as a hole and verify that the reamer actually appears in the new programme.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Route to a finished cap]{Proposed process. The posted code covers only part of steps 20 and 30.}\label{tab:route}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{25mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{38mm}@{}}
+\toprule
+\textbf{Step} & \textbf{Setup} & \textbf{Work} & \textbf{Check}\\\midrule
+10 & Stock & Square the sides to $70\times70$~mm. Prepare a 32~mm blank with a flat reference face. & Size and squareness\\
+20 & \texttt{G54}, seat up & Face to $Z=25$, mill the seat to 9.90~mm, spot and drill the pattern and pilot. Reserve stock on \dia35, finish the housing to 9.53~mm, mill \dia20.80 through and ream to \dia21~H7. & Bore gauges, H7 plug gauge, depths 9.90 and 9.53\\
+30 & \texttt{G55}, rear up & Re-clamp using the finished seat as a locator. Face off the 2~mm allowance before machining the rear chamfers. & Thickness, parallelism and edge condition\\
+40 & Bench & Deburr, wash and inspect the guide and seal surfaces. & Position, alignment and $Ra$ 0.8\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cam/setups}
+\caption[Two setups for the cap]{Proposed setups for 32~mm stock. Red marks the surfaces to finish. Both work origins refer to the finished rear plane. The supports must clear the through cuts.}\label{fig:setups}
+\end{figure}
+
+Before any cutting trial, the revised CAM model, tool list, work offsets and stock should agree with a newly posted programme. Simulation with the actual holders and fixtures should then be followed by a comparison of the remaining stock against the model. The submitted file records the course toolpaths and is unsuitable for machine use as supplied.

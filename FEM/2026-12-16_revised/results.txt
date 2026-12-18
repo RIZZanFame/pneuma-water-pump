@@ -1,0 +1,58 @@
+REVISED NATIVE SOLIDWORKS SIMULATION RECORD - 16 DECEMBER 2026
+
+These values were read from the native SOLIDWORKS Simulation result windows and from the solver .OUT text written during the reruns. This record predates the final exports. The three DOCX files in the individual FEM study folders were regenerated on 16 December and supersede the earlier reports. Use the DOCX files for the reported meshes, loads and reactions.
+
+Shared material assigned in each revised study: SOLIDWORKS library 6061-T6 (SS)
+  Elastic modulus E = 6.9e10 N/m2 (69 GPa)
+  Poisson ratio = 0.33
+  Shear modulus = 2.6e10 N/m2
+  Mass density = 2700 kg/m3
+  Tensile strength = 3.1e8 N/m2
+  Yield strength = 2.75e8 N/m2
+
+1. ACTUATING ROD - STATIC 1, RETURN STROKE IN TENSION
+   Native file: CAD\Air cylinder internal steel road.SLDPRT
+   Solved: 16 December 2026, final reversed-direction run 09:53:59
+   Released geometry. Study material 6061-T6.
+   Original Fixed-1 boundary retained at the far end.
+   Force-1 applied on Face<1>, normal to face, Reverse direction selected.
+   Working magnitude 2443 N, shown in the study tree as -2443 N after reversal.
+   Solver: 18,625 nodes; 11,864 elements (second-order tetrahedra).
+   Maximum nodal von Mises stress: 0.61456E+08 Pa = 61.456 MPa at node 12500.
+   Maximum resultant displacement: 2.13173E-05 m = 21.3173 um at node 377.
+   Total strain energy: 0.256998E-01 J = 25.6998 mJ.
+   Average percentage error estimate from strain energy: 4.79058 %.
+   Derived factor against yield: 275 / 61.456 = 4.475.
+   Derived factor against tensile strength: 310 / 61.456 = 5.044.
+   Derived axial stiffness: 2443 / (2.13173e-5 m) = 114.6 MN/m.
+
+2. ACTUATING ROD - BUCKLING 1, LINEAR EIGENVALUE
+   Native file: CAD\Air cylinder internal steel road.SLDPRT (same part)
+   Solved: 16 December 2026, 09:49:36
+   Released geometry. Study material 6061-T6.
+   Original Fixed-1 boundary retained. Force-1 normal to Face<1>, 2651 N compression.
+   Solver: 18,625 nodes; 11,864 elements; 55,695 equations.
+   First buckling eigenvalue: 0.2074885E+02 = 20.74885 (dimensionless).
+   SOLIDWORKS display: Mode Shape 1, Load Factor = 20.74885 (shown as 20,749).
+   Critical elastic buckling load: 20.74885 x 2651 N = 55,005.2 N = 55.005 kN.
+   The plotted mode deformation is normalised; it is not a predicted deflection.
+   Independent Johnson estimate for the released geometry in T6: 57.4 kN (21.7 x thrust), about 4 % above the native result.
+   Fixed-free Euler estimate with nominal d21 x164.7 mm shank: about 59.9 kN.
+
+3. AIR PISTON - STATIC 1, FULL WORKING PRESSURE
+   Native file: CAD\Air cylinder internal stop.SLDPRT
+   Solved: 16 December 2026, 09:52:15
+   Released geometry. Study material 6061-T6.
+   Original Fixed-1 internal-face boundary retained.
+   Pressure-1 on annular Face<1>, normal to selected face: 600000 N/m2 = 0.60 MPa (direct, no scaling).
+   Solver: 101,223 nodes; 56,988 elements.
+   Maximum nodal von Mises stress: 0.12424E+07 Pa = 1.2424 MPa.
+   Maximum resultant displacement: 6.47938E-08 m = 6.47938E-05 mm = 0.0647938 um.
+   Total strain energy: 0.551661E-04 J = 0.0551661 mJ.
+   Average percentage error estimate from strain energy: 13.8422 %.
+   Derived factor against yield: 275 / 1.2424 = 221.3.
+   Exported piston support reaction: 2163.96 N (one loaded annular face), versus 2651 N nominal full-bore thrust.
+   Caution: this is an over-constrained single-body fixture inherited from the old study. It suppresses web bending and is not representative of the assembled piston/rod contact. The independent axisymmetric support estimate at 0.60 MPa is 24-29 MPa at 1 mm outside the sharp contact edge; that estimate should govern the design discussion, not the ideal fixed-boundary peak.
+
+LIMITS
+   These are three distinct native analyses: two failure modes on the rod plus one static check on the piston. Only two parts are covered; the piston boundary condition remains the old idealised fixed support. No assembly contact, bolt preload, thread engagement, bending contact stress in the assembled piston, fatigue or physical test is claimed. The rod drawing specifies 6061-T6, matching the simulation material.

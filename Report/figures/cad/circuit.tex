@@ -1,0 +1,24 @@
+% Functional connections only. Each row represents one valve state.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=Latex,
+  state/.style={draw=PumpAir,fill=PumpAir!4,minimum height=8mm,minimum width=50mm},
+  pipe/.style={line width=.85pt,draw=PumpWater},
+  valve/.style={draw=PumpWater,fill=white,minimum height=7mm,minimum width=21mm}]
+  \node[font=\small\bfseries,text=PumpAir] at (27,39) {5/2 valve connections};
+  \node[state] at (27,29) {Delivery\quad $P\to A$, \ $B\to R_B$};
+  \node[state] at (27,17) {Suction\quad $P\to B$, \ $A\to R_A$};
+  \node[font=\scriptsize,align=center] at (27,6) {$P$ supply, $R_A$ and $R_B$ exhausts\\Reversal at the two stroke limits};
+  \draw[PumpRule] (57,0)--(57,43);
+  \node[font=\small\bfseries,text=PumpWater] at (106,39) {Water connections};
+  \node[draw=PumpInk,fill=PumpWater!6,minimum width=29mm,minimum height=8mm] (ch) at (79,22) {Water chamber};
+  \draw[pipe] (ch.east)--(103,22)--(103,31)--(111,31);
+  \draw[pipe] (111,13)--(103,13)--(103,22);
+  \fill[PumpWater] (103,22) circle (.85);
+  \node[anchor=west] at (104,22) {Tee};
+  \node[valve] (out) at (121.5,31) {Check valve};
+  \node[valve] (in) at (121.5,13) {Check valve};
+  \draw[pipe,->] (out.east)--(152,31) node[midway,below,font=\scriptsize] {Outlet};
+  \draw[pipe,->] (152,13)--(in.east) node[midway,below,font=\scriptsize] {Inlet};
+  \draw[pipe,->] (in.west)--(103,13)--(103,19);
+  \draw[pipe,->] (103,25)--(103,31)--(out.west);
+  \node[font=\scriptsize] at (79,6) {Rod side vented};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+
+\section{Design review}
+\label{sec:review}
+I would choose the rod seal before changing the cap programme. If the new seal needs a different housing, the toolpath for the \dia35 pocket changes with it. If it also needs a different rod diameter, I have to recalculate the return force and change the guide bore. Table~\ref{tab:review} lists the changes and how I would check them.
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.08}
+\caption[Design changes and verification]{Proposed design changes and verification methods.}\label{tab:review}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{28mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{51mm}@{}}
+\toprule
+\textbf{Item} & \textbf{Required change} & \textbf{Verification}\\\midrule
+Outlet cap & Machine a separate cap with a threaded boss. & Check thread engagement, seal and wall thickness.\\
+Water circuit & Replace the tee and select tubing, check valves and pressure protection. & Check stall pressure and transients against ratings.\\
+Seals & Resize the piston grooves and recesses. Select a sliding rod seal. & Check squeeze, fill and extrusion gaps at both limits.\\
+Vent and valves & Vent the water cylinder on the rod side. Add a 5/2 air valve and sensors. & Check the drain path and both stroke limits.\\
+Frame and joint & Check plate stiffness and specify the screw grade and preload. & Model contact and check joint reactions.\\
+CAM & Set the stock and depths, remove the empty pass and add the finishing cuts. & Simulate both setups with fixtures and measure residual stock.\\\bottomrule
+\end{tabularx}
+\end{table}

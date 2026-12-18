@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1mm,y=1mm, font=\small\sffamily,
+  callout/.style={draw=PumpInk, thin},
+  pin/.style={circle, fill=PumpInk, inner sep=0.8pt}]
+  % Vector crop from the horizontal section on sheet 2. Coordinates below
+  % are in millimetres of the report illustration.
+  \node[anchor=south west,inner sep=0pt] at (1,12)
+    {\includegraphics[page=2,viewport=1090 792 2610 1109,clip,width=154mm]
+    {\detokenize{../CAD/2D drawing/Assembly compleate system.pdf}}};
+  \node[font=\small\sffamily\bfseries,text=PumpAir] (air) at (32,49) {Air cylinder (\O75 mm)};
+  \node[font=\small\sffamily\bfseries,text=PumpWater] (water) at (127,49) {Water cylinder (\O50 mm)};
+  \draw[PumpAir] (air.south) -- (32,40) -- (9,40);
+  \draw[PumpAir] (32,40) -- (65,40);
+  \draw[PumpWater] (water.south) -- (127,35) -- (112,35);
+  \draw[PumpWater] (127,35) -- (144,35);
+
+  \node[text=PumpAir, font=\small\sffamily\bfseries] at (17,26) {A};
+  \node[text=PumpAir, font=\small\sffamily\bfseries] at (42,34.5) {B};
+  \node[text=PumpWater, align=center, font=\scriptsize\sffamily\bfseries] at (126,26) {Water\\chamber};
+
+  \node[anchor=north] (ap) at (20,4) {Air piston};
+  \node[anchor=north] (rod) at (77,4) {Coupled rods};
+  \node[anchor=north] (wp) at (110,4) {Water piston};
+  \node[anchor=north east] (tee) at (155,4) {Water tee};
+  \draw[callout] (ap.north) -- (23,10) -- (23,21) node[pin] {};
+  \draw[callout] (rod.north) -- (77,26) node[pin] {};
+  \draw[callout] (wp.north) -- (110,11) -- (110,22) node[pin] {};
+  \draw[callout] (tee.north) -- (150,10) -- (150,24) node[pin] {};
+\end{tikzpicture}

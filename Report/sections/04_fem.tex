@@ -1,0 +1,161 @@
+\section{Finite element analysis}
+\label{sec:fem}
+\subsection{Model and boundary conditions}
+The piston pushes on the shoulder of the rod during delivery. On return it pulls on a single M6 screw. I checked both directions because the smaller return force acts on a much smaller area. I used separate static and buckling studies in SOLIDWORKS Simulation 2025 and a second static study on the air piston. Table~\ref{tab:studies} summarises the 16~December exports in \texttt{FEM/}. All three studies use linear elastic, isotropic 6061-T6 with $E=69$~GPa, $\nu=0.33$ and $\sigma_y=275$~MPa. The study material overrides the generic 6061 entry in the part files and matches the T6 temper on the revised drawings.
+
+The rod measures \dia21~$\times$~164.7~mm. I fixed its coupling end and applied a distributed axial force to the opposite end face. The export uses Italian number formatting. For example, the signed \texttt{-2.443 N} in the return study denotes a reversed load of 2443~N. Its direction is visible in Figure~\ref{fig:mesh}. The resultant reaction is 2443~N and the reported free-body force residual is $8.06\times10^{-5}$~N.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption[Native SOLIDWORKS studies]{SOLIDWORKS study results. The exported reports give rounded nodal values. Additional digits and strain energies come from the solver record in \texttt{FEM/2026-12-16\_revised/}.}\label{tab:studies}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Rod, return static} & \textbf{Rod, linear buckling} & \textbf{Air piston, static}\\\midrule
+Native file & \texttt{Air cylinder internal steel road} & same rod part & \texttt{Air cylinder internal stop}\\
+Study tab & \texttt{Static 1} & \texttt{Buckling 1} & \texttt{Static 1}\\
+Geometry & \dia21 by 164.7~mm & Same rod & \dia74 by 30~mm\\
+Boundary condition & One fixed end face & Same fixed end & Two fixed faces, bore and web\\
+Load & 2443~N tension on the spigot face (direction reversed) & 2651~N axial compression on the spigot face & 0.60~MPa on the annular web face\\
+Nodes & 18\,625 & 18\,625 & 101\,223\\
+Second-order elements & 11\,864 & 11\,864 & 56\,988\\
+Mesher & \multicolumn{3}{c}{Blended curvature-based mesh, high quality, second-order tetrahedra}\\
+Element size (mm) & 0.37--7.47 & same mesh & 0.35--6.96\\
+Peak von Mises (MPa) & \textbf{61.456} & --- & \textbf{1.2424}\\
+Maximum displacement & \textbf{21.317~µm} & Mode shape only & \textbf{0.06479~µm}\\
+Eigenvalue / critical load & --- & \textbf{20.74885} / \textbf{55.005~kN} & ---\\
+Strain energy & 25.70~mJ & --- & 0.05517~mJ\\
+Yield factor & \textbf{4.47} & --- & 221 (fixture only)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.46\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fem/rod-return-clamp.jpg}\\[-2pt]
+{\footnotesize (a) Fixed coupling face}\\[3pt]
+\includegraphics[width=\linewidth]{figures/fem/rod-return-load.jpg}\\[-2pt]
+{\footnotesize (b) Loaded annulus}
+\end{minipage}\hfill
+\begin{minipage}{.51\linewidth}\centering
+\begin{tikzpicture}
+\clip (-32mm,-33mm) rectangle (32mm,33mm);
+\node[inner sep=0pt] at (0,0) {\includegraphics[height=66mm]{figures/fem/rod-return-mesh.jpg}};
+\end{tikzpicture}\\[-2pt]
+{\footnotesize (c) Curvature-based mesh}
+\end{minipage}
+\caption[Rod fixture, load and mesh]{Rod return study. The axial arrows point away from the rod. The solver reports no distorted elements and 98.1\,\% of elements have aspect ratio below three.}\label{fig:mesh}
+\end{figure}
+
+\subsection{The rod in tension}
+\label{sec:repeat}
+Figure~\ref{fig:rod} shows the return load case. The largest nodal von Mises stress occurs at the root fillet (node 12\,500). The maximum resultant displacement occurs at the free end (node 377). Using the peak displacement as an estimate of axial extension gives
+\begin{equation}
+ k\simeq\frac{2443}{21.317\times10^{-6}}=114.6~\mathrm{MN/m},
+ \qquad n_y=\frac{275}{61.456}=4.47.
+\end{equation}
+The generic 6061 material in the library has $\sigma_y=55.1$~MPa and would give $n_y=0.90$ in this idealisation. That is why I specified the temper on the drawing. With the same rod dimensions and load, the generic library material would already be above yield.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.73\textwidth]{figures/fem/rod-return-T6.png}
+\caption[Return-stroke stress in the rod]{SOLIDWORKS return study with 2443~N tension. The maximum is $6.146\times10^7$~Pa. The red marker indicates the 6061-T6 yield strength.}\label{fig:rod}
+\end{figure}
+
+The applied force has the correct resultant for a resisted return stroke. Its distribution is an approximation. The piston web is 8~mm thick and the spigot is 7~mm long, leaving a 1~mm gap between its end and the washer. The actual return force passes through the washer, screw and engaged thread. On delivery the piston presses on the shoulder (Figure~\ref{fig:path}).
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cad/joint-path}
+\caption[Load path in the piston joint]{Load path in the joint between the air piston and the rod (upper half section, to scale). On delivery the thrust goes through the shoulder. On the return stroke it goes through the washer, the M6 screw and the spigot. Figure~\ref{fig:rod} replaces the threaded load path by end-face traction.}\label{fig:path}
+\end{figure}
+
+\subsection{Independent check of the load path}
+\label{sec:loadpath}
+I meshed the meridian of the rod with six-node triangles and integrated the axisymmetric stiffness with the $2\pi r$ weight. The model fixes the coupling face and enforces zero radial displacement on the axis. The wrench flats and thread profile are omitted. Its volume is 52.541~cm$^3$, 0.94\,\% above the native 52.051~cm$^3$. For the return case I compared outward traction on the spigot end with axial forces distributed along the engaged bore. For delivery I applied 2651~N to the shoulder between radii 6.5 and 10~mm.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Mesh sensitivity of the rod]{Peak von Mises stress at the R0.5 fillet in MPa. The axisymmetric code averages nodal stress components before calculating von Mises stress. $h$ is the target edge length near the fillet.}\label{tab:repeat}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$h$ (mm) & 0.20 & 0.10 & 0.05\\\midrule
+Elements & 1624 & 1726 & 1782\\
+Return, end face (2443~N) & 66.75 & 67.25 & 67.18\\
+Return, thread (2443~N) & 50.26 & 50.00 & 49.59\\
+Delivery, shoulder (2651~N) & 24.23 & 23.88 & 23.94\\\bottomrule
+\end{tabular}
+\end{table}
+
+The last refinement changes each peak by less than 1\,\% (Table~\ref{tab:repeat}). For end-face tension the finest mesh gives 20.966~µm displacement and 25.269~mJ strain energy. Both agree with SOLIDWORKS within 2\,\%. The fillet stress is 9.3\,\% higher. Changing the load distribution reduces the peak from 67.18 to 49.59~MPa, a larger effect than the last mesh refinement. Refining the mesh again would tell me less about the joint than modelling the contact at the first loaded thread.
+
+The shoulder bearing area is $\pi(20^2-13^2)/4=181.4$~mm$^2$. For the thread shear estimate I assume 7~mm effective engagement, pitch diameter 5.35~mm and a shear area of $0.75\pi(5.35)(7)=88.2$~mm$^2$. Table~\ref{tab:joint} gives the resulting nominal stresses before preload.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Piston joint at 0.60 MPa]{Piston joint at 0.60~MPa. The last columns compare the aluminium stresses with yield at 55.1 and 275~MPa. The shear limit is $\sigma_y/\sqrt{3}$ \cite{shigley}.}\label{tab:joint}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Check} & \textbf{Load (N)} & \textbf{Stress (MPa)} & \textbf{6061} & \textbf{6061-T6}\\\midrule
+Delivery, shoulder bearing, 181~mm$^2$ & 2651 & 14.6 & 3.8 & 18.8\\
+Delivery, fillet peak (FE) & 2651 & 23.9 & 2.3 & 11.5\\
+Return, distributed thread load (FE) & 2443 & 49.6 & 1.1 & 5.5\\
+Return, end face (axisymmetric FE) & 2443 & 67.2 & 0.8 & 4.1\\
+Return, M6 thread shear & 2443 & 27.7 & 1.1 & 5.7\\
+Return, steel screw tension, 20.1~mm$^2$ & 2443 & 121.5 & --- & ---\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\textwidth]{figures/fem/joint-check.pdf}
+\caption[Rod stress on delivery and return]{Axisymmetric model with 6061-T6 stiffness. The labelled values are fillet peaks. The thread load in (b) acts along a smooth bore.}\label{fig:joint}
+\end{figure}
+
+The assembly drawing gives no property class for the steel screw. At 2443~N its nominal tensile stress is 121.5~MPa. For illustration, a 4~kN preload alone would give $4000/88.2=45.4$~MPa nominal thread shear, above the soft alloy's approximate shear yield of 31.8~MPa. Establishing an assembly torque would require the joint stiffness, friction, preload scatter and thread engagement. None of the three native studies includes bolt preload.
+
+\subsection{Linear buckling}
+The buckling study applies a compressive reference load to the spigot end. This approximates the overall compression, although the actual delivery thrust enters at the shoulder. The lowest eigenvalue recorded by the solver is $\lambda_1=20.74885$ (Figure~\ref{fig:buckling}). The corresponding ideal elastic load is
+\begin{equation}
+ P_{\rm cr}=\lambda_1 F_{\rm ref}=20.74885\times2651~\mathrm{N}=55.005~\mathrm{kN}.
+\end{equation}
+For comparison, the nominal shank has a radius of gyration $r=5.25$~mm and slenderness $KL/r=2(164.7)/5.25=62.7$. Johnson's formula \cite{shigley},
+\begin{equation}
+P_{\mathrm{cr,Johnson}}=A\,\sigma_y\left[1-\frac{\sigma_y}{4\pi^2E}\left(\frac{KL}{r}\right)^2\right],
+\label{eq:johnson}
+\end{equation}
+gives 17.6~kN for the soft alloy and 57.4~kN for T6. For T6 the transition slenderness is $\sqrt{2\pi^2 E/\sigma_y}=70.4$, above 62.7. The nominal elastic comparison uses $I=\pi d^4/64$ and $P_E=\pi^2 E I/(KL)^2=59.9$~kN. The finite element eigenvalue is about 8\,\% below this uniform-column estimate. The Johnson estimate includes yielding, whereas the eigenvalue assumes elastic behaviour. The large separation from 2.65~kN makes buckling unlikely to govern the isolated rod. The end restraints of the two coupled rods remain unverified.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.5\textwidth]{figures/fem/rod-buckling-T6.png}
+\caption[First buckling mode of the rod]{First flexural mode for 2651~N compression. The export uses a decimal comma for the factor 20.749. The colours show normalised amplitude.}\label{fig:buckling}
+\end{figure}
+
+\subsection{The air piston under pressure}
+\label{sec:piston}
+The native study applies 0.60~MPa to one annular face and fixes two internal faces. The reaction recorded in the report is 2163.96~N. Dividing by the applied pressure gives an effective area of $2163.96/0.60=3606.6$~mm$^2$, consistent with $\pi(34.5^2-6.5^2)$. This is only 81.6\,\% of the full piston area. Fixing the web also suppresses bending. Both the load and the restraint differ from the assembled pump.
+
+For the comparison in Table~\ref{tab:piston}, I applied pressure to the exposed piston profile and distributed the remaining projected load over the hub and seal region to recover 2651~N. The axisymmetric model constrains the shoulder annulus axially in both runs. The second run also restrains radial motion. These are imposed support conditions, with no opening or friction law.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Influence of the support on the piston]{Air piston with $E=69$~GPa and $\nu=0.33$. The native column reports a global peak. The other stresses are sampled at $r=11$~mm, 1~mm beyond the support edge.}\label{tab:piston}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \textbf{Native} & \textbf{Sliding} & \textbf{Bonded}\\\midrule
+Axial resultant (N) & 2163.96 & 2651 & 2651\\
+von Mises stress (MPa) & 1.2424 & 23.9 & 29.0\\
+Maximum displacement (µm) & 0.06479 & 25.7 & 20.3\\\bottomrule
+\end{tabular}
+\end{table}
+
+For the sliding case the edge stress rises from 78.6 to 111.6 to 159.0~MPa as $h$ falls from 0.4 to 0.2 to 0.1~mm. At $r=11$~mm the corresponding stresses are 24.1, 23.8 and 23.9~MPa. For the bonded support they are 28.1, 29.8 and 29.0~MPa. The non-converging edge peak is consistent with a sharp support singularity. At the sampled radius $275/29.0=9.5$ for T6, but that local ratio cannot establish a minimum factor for the piston. A contact model with the real edge radius is needed for that purpose.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\textwidth]{figures/fem/piston-static-T6.png}
+\caption[Air piston under annular pressure]{Native air piston result with 0.60~MPa on the annular web. The fixed web and bore limit the displacement to 0.065~µm.}\label{fig:piston-native}
+\end{figure}
+
+The native strain-energy error estimates are 4.8\,\% for the rod and 13.8\,\% for the piston. They do not bound the local stress error. The next study should include contact, preload and load reversal before any fatigue assessment.

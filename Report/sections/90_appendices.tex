@@ -1,0 +1,82 @@
+\clearpage
+\newgeometry{left=10mm,right=10mm,top=14mm,bottom=13mm,headheight=15pt,headsep=3mm,footskip=8mm}
+\begin{landscape}
+\captionsetup{hypcap=false}
+\setstretch{1.1}
+\section{Engineering drawings}
+\label{app:drawings}
+\noindent These reduced views reproduce the original sheets in \texttt{CAD/2D drawing/}. Scales refer to full-size printing.
+\vspace*{\fill}
+\begin{center}
+\includegraphics[height=.74\textheight]{\detokenize{Front&Rear water pump cap.pdf}}
+\captionof{figure}[Drawing of the water-pump cap]{Water-pump cap, A3, scale 1:1.}\label{fig:cap}
+\end{center}
+\vspace*{\fill}
+\newpage
+\vspace*{\fill}
+\begin{center}
+\includegraphics[page=1,height=.86\textheight]{\detokenize{../CAD/2D drawing/Assembly compleate system.pdf}}
+\captionof{figure}[Assembly drawing, sheet 1]{Assembly drawing, sheet 1 of 2, A0. Exploded view, Section A--A and bill of materials.}\label{fig:asm1}
+\end{center}
+\vspace*{\fill}
+\newpage
+\vspace*{\fill}
+\begin{center}
+\includegraphics[page=2,height=.86\textheight]{\detokenize{../CAD/2D drawing/Assembly compleate system.pdf}}
+\captionof{figure}[Assembly drawing, sheet 2]{Assembly drawing, sheet 2 of 2, A0. Overall dimensions and Section B--B with the 89~mm stroke.}\label{fig:asm2}
+\end{center}
+\vspace*{\fill}
+\newpage
+\vspace*{\fill}
+\begin{center}
+\includegraphics[height=.86\textheight]{\detokenize{Air cylinder internal steel road.pdf}}
+\captionof{figure}[Drawing of the actuating rod]{Actuating rod, A4.}\label{fig:rod-drawing}
+\end{center}
+\vspace*{\fill}
+\newpage
+\vspace*{\fill}
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{}}
+\includegraphics[width=.30\linewidth]{\detokenize{VFN212N-5GB-02-Q.pdf}} &
+\includegraphics[width=.30\linewidth]{\detokenize{KQB2T16_04.pdf}} &
+\includegraphics[width=.30\linewidth]{\detokenize{KQB2H23_M5.pdf}}\\[2mm]
+{\footnotesize (a) Three-port valve (reference only)} & {\footnotesize (b) Outlet tee} & {\footnotesize (c) M5 air fitting}
+\end{tabular}
+\captionof{figure}[Drawings of the catalogue parts]{Catalogue parts on A4 sheets.}\label{fig:catalogue}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+\restoregeometry
+
+\section{Digital files}
+\label{app:files}
+\noindent Open \texttt{CAD/Assembly compleate system.SLDASM} with the relative folder structure intact. The saved configuration contains \texttt{Exploded View1}. The file names retain their original spelling. The assembly references four external SOLIDWORKS Toolbox families for the ISO cap screws, nuts, washers and O-rings. These library parts are outside the project folder. Another computer may need the matching configurations.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Files delivered with the report]{Project files. The three study reports contain the meshes, loads and simulation results.}\label{tab:files}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{66mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Folder or file} & \textbf{Content}\\\midrule
+\texttt{CAD/} & Assembly, air and pump subassemblies, custom parts and supplier subfolders. The exploded animation lasts 4.4~s.\\
+\texttt{CAD/2D drawing/} & Guide cap, actuating rod, two assembly sheets and catalogue parts. The assembly \texttt{.SLDDRW} is in \texttt{CAD/}.\\
+\texttt{CAD/Air cylinder internal steel road.SLDPRT} & Study definitions for \texttt{Static 1} and \texttt{Buckling 1}. Both use 6061-T6.\\
+\texttt{CAD/Air cylinder internal stop.SLDPRT} & Air piston \texttt{Static 1}, 0.60~MPa on one annular face.\\
+\texttt{FEM/} & One SOLIDWORKS report per study. The rod reports cover return stress and buckling. The third report covers the air piston.\\
+\texttt{FEM/2026-12-16\_revised/} & Solver record and screenshots, including the higher precision values in Table~\ref{tab:studies}.\\
+\texttt{CAD/Front\&Rear water pump cap.SLDPRT} & Reference CAM part. The earlier \texttt{\_CAM.SLDPRT} save in \texttt{CAM/} is a separate file.\\
+\texttt{CAM/Front\&Rear water pump cap.txt} and \texttt{.set} & Posted NC programme and nine-tool setup sheet. See Section~\ref{sec:check} for the stock discrepancy.\\
+\texttt{CAM/Toolpath\_CAM\_process\_video.mp4} & SOLIDWORKS CAM screen recording, 22.8~s at 12~frames/s.\\
+\texttt{CAM/CAM\_process.stl} & Plain $70\times70\times25$~mm block without machined features.\\
+\texttt{Report/scripts/} & \texttt{design\_checks.py} for sizing and strength, \texttt{axisym\_fe.py} for the mesh studies and \texttt{nc\_checks.py} for the time table.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Run the scripts with Python~3.12. The finite element script also requires NumPy and Matplotlib and regenerates Figure~\ref{fig:joint}. The two other scripts use only the standard library.
+
+\clearpage
+\section{NC programme}
+\label{app:nc}
+\noindent Programme \texttt{O0001}, read from \texttt{CAM/Front\&Rear water pump cap.txt}. This post leaves \dia20.80 for reaming and changes to \texttt{G55} without a stop or rear facing pass. See Section~\ref{sec:check} before interpreting the simulation.
+{\setstretch{1}
+\lstinputlisting[style=nc,multicols=2,basicstyle=\ttfamily\fontsize{7.3pt}{7.9pt}\selectfont]{\detokenize{../CAM/Front&Rear water pump cap.txt}}}

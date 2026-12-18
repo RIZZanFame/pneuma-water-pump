@@ -1,0 +1,78 @@
+\section{Working principle and design process}
+\label{sec:system}
+\subsection{How the pump works}
+Figure~\ref{fig:section} shows the two cylinders on one axis. Compressed air moves the \dia75 piston. A rod made of two threaded halves carries the motion through the mounting plate to the \dia50 piston, which draws in water and pushes it out. Chamber~A is on the cap side of the air piston and chamber~B on the rod side. The flow description assumes the external valves, an open vent on the rod side of the water piston and effective seals. Section~\ref{sec:frame} compares these assumptions with the assembly.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cad/pump-section}
+\caption[Longitudinal section of the assembly]{Longitudinal section, adapted from Section B--B of the assembly drawing (Figure~\ref{fig:asm2}). The pistons are near the suction end of their travel. The directional valve, tubing and check valves are outside this assembly.}\label{fig:section}
+\end{figure}
+
+On the suction stroke, air enters chamber~B and leaves chamber~A (Figure~\ref{fig:cycle}). As the rod moves to the left, the water chamber expands. The inlet valve opens once the pressure difference across it reaches its cracking pressure. Reversing the air supply pushes the rod to the right. The inlet closes and the outlet opens when the water pressure overcomes the line pressure and the outlet valve's cracking pressure. If the line is blocked, the piston stops when the forces balance.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cad/pump-cycle}
+\caption[Suction and delivery strokes]{The two ends of the 89~mm stroke, drawn from Section B--B of the assembly. Blue marks the chamber under air pressure and green the water. The thick arrow gives the movement of the rod, and the arrows at the air ports and at the tee are schematic.}\label{fig:cycle}
+\end{figure}
+
+Figure~\ref{fig:circuit} shows the proposed circuit. Only one water branch conducts at a time. Both check valves may be closed at reversal or stall. The air cylinder needs a valve with two working ports. The catalogue model in the project, SMC \texttt{VFN212N-5GB-02-Q}, belongs to a three-port series and has only one \cite{smc_vfn}. A body-ported 5/2 valve such as \texttt{SY5120-5LZD-01} has the right function \cite{smc_sy}. Two end-of-stroke sensors would command reversal. A piston stopped by back-pressure has not finished its stroke, and a timer cannot tell the two cases apart.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cad/circuit}
+\caption[Proposed air and water connections]{Proposed connections outside the assembly. The air valve alternately supplies and vents the two chambers. Arrows on the water side show the permitted flow through each check valve.}\label{fig:circuit}
+\end{figure}
+
+\subsection{Sizing}
+\label{sec:sizing}
+For each diameter $D_i$ the projected area is $A_i=\pi D_i^2/4$. With the opposite chambers vented, the pressure force at stall balances the water load. Neglecting friction,
+\begin{equation}
+\begin{aligned}
+F_{\rm a}&=p_{\rm a} A_{\rm a}=p_{\rm stall} A_{\rm w},\\
+p_{\rm stall}&=p_{\rm a}\frac{A_{\rm a}}{A_{\rm w}}
+=p_{\rm a}\left(\frac{75}{50}\right)^2=2.25\,p_{\rm a},\\
+F_{\rm ret}&=p_{\rm a}(A_{\rm a}-A_{\rm rod})
+=0.60\,\frac{\pi}{4}(75^2-21^2)=2443~\mathrm{N}.
+\end{aligned}
+\label{eq:balance}
+\end{equation}
+With diameters in millimetres and pressures in MPa, $A_{\rm a}=4418$~mm$^2$ and $A_{\rm w}=1963$~mm$^2$. At 0.60~MPa, $F_{\rm a}=2651$~N and $p_{\rm stall}=1.35$~MPa. The return force is an upper bound for a resisted stroke.
+
+Why use a \dia50 water piston? I wanted at least twice the air pressure at stall, but I also wanted to move as much water as possible with each stroke. Of the three standard sizes I compared \cite{gb2348}, \dia50 is the largest that meets that target. Going down to \dia40 would cost 63~mL on every stroke. Increasing the bore to \dia63 would give another 103~mL, but the pressure ratio would fall to 1.42. Table~\ref{tab:bore} uses $V_{\rm w}=A_{\rm w}s$ and $Q_{\rm ideal}=N V_{\rm w}$ for $N$ complete cycles per minute.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Effect of the water bore]{Effect of the water bore with the same \dia75 air piston, 0.60~MPa supply and 89~mm stroke.}\label{tab:bore}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Quantity} & \textbf{\dia40} & \textbf{\dia50 (chosen)} & \textbf{\dia63}\\\midrule
+Pressure ratio & 3.52 & 2.25 & 1.42\\
+Ideal stall pressure (MPa) & 2.11 & 1.35 & 0.85\\
+Volume per delivery stroke (L) & 0.112 & 0.175 & 0.277\\
+Ideal flow at 30 cycles/min (L/min) & 3.4 & 5.2 & 8.3\\\bottomrule
+\end{tabular}
+\end{table}
+
+Reducing the supply to 0.40~MPa would bring the ideal stall pressure down to 0.90~MPa. That leaves just 0.10~MPa below the catalogue limit, which also applies to pressure surges \cite{smc_kqb2}. Without a measured transient pressure I cannot rely on that margin. I kept 0.60~MPa as the design load for the calculations.
+
+\subsection{Stroke and air consumption}
+The water barrel and piston lengths leave $122-30=92$~mm of axial space. Section B--B gives 89~mm from the position shown to the opposite cap. I use that dimension as the nominal stroke, leaving about 3~mm at the suction end. The air barrel has $170-30=140$~mm available. End clearances, port positions and reversal delay still need a motion check.
+
+At $s=89$~mm, $V_{\rm w}=(1963)(89)/10^6=0.175$~L. If the pump completes 30 cycles per minute, the ideal delivery is 5.24~L/min. At stall the delivery is zero. For isothermal filling, with a reference atmospheric pressure of $p_0=0.1013$~MPa absolute, the swept air demand is
+\begin{equation}
+\begin{aligned}
+V_{\rm cyl}&=(2A_{\rm a}-A_{\rm rod})s
+=(4418+4071)\,89~\mathrm{mm^3}=0.756~\mathrm{L},\\
+V_{\rm free}&=V_{\rm cyl}\frac{p_{\rm a}+p_0}{p_0}
+=0.756\,\frac{0.7013}{0.1013}\simeq5.23~\mathrm{L/cycle}.
+\end{aligned}
+\end{equation}
+The corresponding free-air demand is about 157~L/min. Clearance volumes, leakage and flow restrictions at the M5 ports would affect the actual cycle rate.
+
+\subsection{From sizing to assembly}
+\label{sec:process}
+I built the air and water cylinders as separate subassemblies so that I could check the travel of each piston before joining the rods. The shorter water barrel limits the stroke. Lengthening the air barrel alone would therefore add weight without increasing the volume delivered.
+
+Separating the caps from the barrels in the exploded view revealed a missing pair of face seals. I added the rings as item~21 in the assembly. On the part drawing, however, Detail~B still shows only a fillet. Each cap needs a groove to locate its ring and control how much it compresses.

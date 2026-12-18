@@ -1,0 +1,13 @@
+\frontheading{Abstract}
+\begingroup\setstretch{1.3}
+\noindent I designed a pneumatic pump with a 75~mm air piston driving a 50~mm water piston. Both travel 89~mm. I chose the smaller water piston to more than double the supply pressure while still moving 0.175~L per delivery stroke. At 30 complete cycles per minute this gives an ideal flow of 5.24~L/min. With the outlet closed and the air supply at 0.60~MPa, the ideal pressure rises to 1.35~MPa and flow falls to zero.
+
+The first part I would change is the outlet cap. I used the same cap at both ends of the water cylinder to simplify machining. Its smooth bore guides the rod at one end, but leaves nothing for the threaded tee to screw into at the other. The tee also has a pressure limit of 1.0~MPa.
+
+I checked the actuating rod under tension and compression in SOLIDWORKS Simulation. Under a 2443~N return load the peak stress was 61.5~MPa at the fillet, giving a yield factor of 4.47 for 6061-T6. The first elastic buckling load for the isolated rod was 55.0~kN. A separate calculation showed how the stress at the fillet depends on where the screw transfers the load.
+
+For the guide cap, I compared the toolpaths with the drawing. The programme leaves 0.10~mm per side for reaming the guide bore, but cuts the barrel seat 0.10~mm deeper than nominal. Centring the seat depth on its nominal value, finishing the bores and machining the rear face still require a revised programme. The results are based on models and simulation. No prototype was tested.
+
+\medskip
+\noindent\textbf{Keywords}\enspace pneumatic water pump, pressure intensification, SOLIDWORKS, finite element analysis, CAM
+\endgroup

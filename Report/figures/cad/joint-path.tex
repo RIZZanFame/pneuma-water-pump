@@ -1,0 +1,32 @@
+% Piston joint, upper half section, dimensions from the part files (mm).
+% z runs to the right: web z = 11..19, spigot z = 12..19, screw head z = 3..9.
+\begin{tikzpicture}[x=1.36mm,y=1.36mm,font=\footnotesize,>={Latex[length=1.9mm]},
+  part/.style={draw=PumpInk,line width=.55pt},route/.style={draw=ProjectRed,line width=1.5pt},
+  press/.style={draw=PumpAir,->,line width=.8pt}]
+\newcommand{\JointParts}{%
+  \fill[black!12] (-3,37.5) rectangle (45,40); \draw[part] (-3,37.5) -- (45,37.5) (-3,40) -- (45,40);
+  \path[fill=PumpAir!16,part] (0,35) -- (11,35) -- (11,6) -- (19,6) -- (19,35) -- (30,35) -- (30,37) -- (0,37) -- cycle;
+  \path[fill=black!6,part] (12,2.5) -- (27,2.5) -- (28.5,0) -- (45,0) -- (45,10.5) -- (19.5,10.5) -- (19,10) -- (19,6) -- (12,6) -- cycle;
+  \path[fill=black!28,part] (3,0) -- (3,5) -- (9,5) -- (9,3) -- (19,3) -- (19,0) -- cycle;
+  \path[fill=black!45,part] (9,3.6) rectangle (11,12);
+  \draw[PumpMuted,dash pattern=on 5pt off 2pt on 1pt off 2pt] (-3,0) -- (46,0);}
+\begin{scope}
+  \JointParts
+  \foreach \r in {15,19,23,27,31} \draw[press] (5,\r) -- (10.6,\r);
+  \node[text=PumpAir] at (2.4,23) {$p$};
+  \draw[route,->] (14.2,28) .. controls (15,15) and (15,9.5) .. (19,8.4) -- (38,6.2);
+  \draw[PumpInk,line width=.4pt] (19.2,8.8) -- (25.5,18) node[anchor=south west,inner sep=1pt,align=left] {shoulder\\ {\O}13 to {\O}20};
+  \node[anchor=south] at (21,42) {(a) Delivery: 2651 N};
+\end{scope}
+\begin{scope}[xshift=75mm]
+  \JointParts
+  \foreach \r in {15,19,23,27,31} \draw[press] (25,\r) -- (19.4,\r);
+  \node[text=PumpAir] at (27.6,23) {$p$};
+  \draw[route] (15.8,28) .. controls (15,18) and (13,10) .. (10,8.5) .. controls (8,7) and (7,4.5) .. (9.5,1.6);
+  \draw[route,->] (9.5,1.6) -- (13.4,1.6) .. controls (15.5,1.8) and (16.5,4.4) .. (20,5) -- (38,5.4);
+  \draw[PumpInk,line width=.4pt] (19,6) -- (28,13.5) node[anchor=west,inner sep=1.5pt,align=left] {spigot\\root R0.5};
+  \draw[PumpInk,line width=.4pt] (9.8,11) -- (4.6,16.5) node[anchor=south,inner sep=1pt] {washer};
+  \draw[PumpInk,line width=.4pt] (4.6,3.4) -- (-.5,8.2) node[anchor=south,inner sep=1pt] {M6};
+  \node[anchor=south] at (21,42) {(b) Return: up to 2443 N};
+\end{scope}
+\end{tikzpicture}

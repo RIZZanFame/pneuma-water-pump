@@ -1,0 +1,27 @@
+% Cap section in the two proposed setups (mm).
+\begin{tikzpicture}[x=.82mm,y=.82mm,font=\footnotesize,>={Latex[length=1.8mm]},
+  part/.style={draw=PumpInk,line width=.6pt,fill=PumpAir!14},stock/.style={draw=PumpMuted,dashed,line width=.5pt},
+  jaw/.style={fill=black!18,draw=PumpMuted},fin/.style={draw=ProjectRed,line width=1.5pt}]
+\newcommand{\HalfCap}{(10.5,0) -- (34,0) -- (35,1) -- (35,24) -- (34,25) -- (30,25) -- (30,16.10) -- (29,15.10) -- (17.5,15.10) -- (17.5,5.57) -- (10.5,5.57) -- cycle}
+\begin{scope}
+  \draw[jaw] (35,-6) rectangle (44,14) (-44,-6) rectangle (-35,14); \draw[jaw] (21,-6) rectangle (33,-2) (-33,-6) rectangle (-21,-2);
+  \draw[stock] (-35,-2) rectangle (35,30);
+  \path[part] \HalfCap; \begin{scope}[xscale=-1]\path[part] \HalfCap;\end{scope}
+  \foreach \s in {1,-1} {\begin{scope}[xscale=\s]
+    \draw[fin] (30,25) -- (30,16.10) -- (29,15.10); \draw[fin] (17.5,15.10) -- (17.5,5.57); \draw[fin] (10.5,5.57) -- (10.5,0); \draw[fin] (35,24) -- (34,25) -- (30,25);\end{scope}}
+  \draw[PumpMuted,dash pattern=on 5pt off 2pt on 1pt off 2pt] (0,-8) -- (0,33);
+  \draw[->,PumpInk,line width=.8pt] (0,0) -- (0,10) node[anchor=west,inner sep=1.5pt] {$Z$}; \fill[PumpInk] (0,0) circle (1.1pt) node[anchor=north west,inner sep=2pt] {\texttt{G54}};
+  \node at (0,-13) {(a) Setup 1, seat upwards};
+\end{scope}
+\begin{scope}[xshift=80mm]
+  \draw[jaw] (35,-6) rectangle (44,14) (-44,-6) rectangle (-35,14);
+  \draw[jaw] (-29.9,-6) -- (-29.9,9.6) -- (-18.4,9.6) -- (-18.4,-6) -- cycle (29.9,-6) -- (29.9,9.6) -- (18.4,9.6) -- (18.4,-6) -- cycle;
+  \draw[stock] (-35,0) rectangle (35,27);
+  \begin{scope}[yshift=20.5mm,yscale=-1]\path[part] \HalfCap; \begin{scope}[xscale=-1]\path[part] \HalfCap;\end{scope}
+   \foreach \s in {1,-1} {\begin{scope}[xscale=\s]\draw[fin] (10.5,0) -- (34,0) -- (35,1);\end{scope}}
+  \end{scope}
+  \draw[PumpMuted,dash pattern=on 5pt off 2pt on 1pt off 2pt] (0,-8) -- (0,36);
+  \draw[->,PumpInk,line width=.8pt] (0,25) -- (0,34) node[anchor=west,inner sep=1.5pt] {$Z$}; \fill[PumpInk] (0,25) circle (1.1pt) node[anchor=north west,inner sep=2pt] {\texttt{G55}};
+  \node at (0,-13) {(b) Setup 2, rear face upwards};
+\end{scope}
+\end{tikzpicture}

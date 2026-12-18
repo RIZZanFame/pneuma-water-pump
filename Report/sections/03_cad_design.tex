@@ -1,0 +1,110 @@
+\section{CAD model and engineering drawings}
+\label{sec:cad}
+\subsection{Parts and materials}
+The assembly is 526~mm long and 100~mm wide and has a recorded mass of 6.20~kg on sheet~2. The bill of materials lists 22 items and 76 component instances, including 52 instances of ISO hardware and O-rings (items 7--11, 19 and 21). Twelve items were modelled for this project (Table~\ref{tab:parts}). The others are screws, nuts, washers, O-rings, lip seals and SMC fittings.
+
+\begin{table}[htbp]
+\centering\small
+\caption[The twelve modelled parts]{The twelve modelled parts. Dimensions and unit masses come from the part files. Materials follow the assembly drawing.}\label{tab:parts}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{27mm}lr@{}}
+\toprule
+\textbf{Item} & \textbf{Part} & \textbf{Material} & \textbf{Envelope (mm)} & \textbf{Mass (g)}\\\midrule
+1 & Rear air cap & AISI 304 & 100 $\times$ 100 $\times$ 25 & 1765.7\\
+2 & Air barrel & Acrylic & \dia80/\dia75 $\times$ 170 & 124.1\\
+3 & Front air cap & AISI 304 & 100 $\times$ 100 $\times$ 25 & 1663.3\\
+4 & Air piston (\texttt{internal stop}) & 6061-T6 & \dia74 $\times$ 30 & 113.9\\
+5 & Actuating rod (\texttt{steel road}) & 6061-T6 & \dia21 $\times$ 164.7 & 140.5\\
+6 & Long tie bar, 4 pieces & Alloy steel & M6 $\times$ 358.7 & 78.0\\
+14 & Water-pump cap, 2 pieces & AISI 304 & 70 $\times$ 70 $\times$ 25 & 635.6\\
+15 & Water barrel & Acrylic & \dia60/\dia50 $\times$ 122 & 126.5\\
+16 & Water piston & 6061-T6 & \dia49 $\times$ 30 & 55.3\\
+17 & Pump rod & 6061-T6 & \dia21 $\times$ 152 & 130.0\\
+18 & Short tie bar, 4 pieces & Alloy steel & M6 $\times$ 190 & 41.2\\
+22 & Mounting plate & Plasticised PVC & 100 $\times$ 100 $\times$ 10 & 120.3\\\bottomrule
+\end{tabularx}
+\end{table}
+
+In the original files, \texttt{internal stop} is the piston, and the \texttt{steel road} is an aluminium rod. I kept the file names so the assembly can still find the parts.
+
+The four caps weigh 4.70~kg, about 76\,\% of the pump. I would keep stainless steel on the water side. Changing just the two air caps to aluminium would save about 2.3~kg for the same geometry.
+
+I chose transparent acrylic so I could see both pistons move. Lam\'e's equation \cite{roark} gives a hoop stress of 9.3~MPa at the bore of the air barrel at 0.60~MPa, and 7.5~MPa in the water barrel at 1.35~MPa. Against the 45~MPa yield strength in the SOLIDWORKS library the factors are 4.8 and 6.0. These are nominal stress checks away from the ports. They exclude the drilled holes, creep, cracking and pressure transients. They cannot establish an allowable pressure.
+
+\subsection{Modelling and assembly}
+The guide cap starts with a $70\times70$~mm square extruded to 25~mm. The feature tree includes \texttt{Boss-Extrude1}, the revolved cut \texttt{Taglia-Rivoluzione1}, an M6 clearance-hole feature and the edge treatments. The revolved profile defines the stepped bore about one axis. Keeping the tie-bar pattern separate from this profile allows the housing depth to change without moving the holes. Section A--A shows the stepped profile and gives the barrel-seat and seal-housing depths as 9.90 and 9.53~mm.
+
+In the pump subassembly, the first two concentric mates align the water barrel with the two caps. The corresponding coincident mates seat the barrel ends. The third concentric mate aligns the piston with the barrel, while the fourth aligns the rod with the inner cap. A concentric and a coincident mate also locate the tee in the outer cap. Those two mates explain why the tee stays in place on screen despite having no mechanical retention.
+
+The top assembly joins the two subassemblies through the plate. The air subassembly contains two distance-limit mates between the piston and barrel. A rebuild and motion check at both limits is still needed to verify the travel of the complete linkage.
+
+\subsection{Exploded view}
+The saved \texttt{Exploded View1} has three explode steps. In the 4.4~s animation, the tie bars separate first, followed by the outer caps, tee and barrels. Figure~\ref{fig:exploded} shows the final position. Reading the sequence in reverse shows that the two inner caps and the mounting plate must be on the rods before the barrels are closed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.93\textwidth]{figures/cad/assembly-exploded.png}
+\caption[Exploded configuration]{Exploded configuration of the complete assembly (\texttt{Assembly compleate system explosion.mp4}).}\label{fig:exploded}
+\end{figure}
+
+\subsection{Drawings}
+\label{sec:drawings}
+The most useful view of the guide cap is Section A--A in Figure~\ref{fig:cap}. It shows how little of the original 25~mm thickness is left to guide the rod once the barrel seat and seal housing have been cut (Table~\ref{tab:cap}).
+
+\begin{table}[htbp]
+\centering\small
+\caption[Functional features of the water-pump cap]{Water-pump cap dimensions in mm. The corner radius comes from the model and toolpath. The hole pitch follows from the edge offsets.}\label{tab:cap}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{54mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Feature} & \textbf{Specification} & \textbf{Function}\\\midrule
+Barrel seat & \dia60 $+0.02/0$, 9.90 deep, corner R1 & Locates the barrel. The face seal still needs a gland.\\
+Seal housing & \dia35 $+0.01/0$, 9.53 $+0.01/0$ deep & Holds the rod seal\\
+Guide bore & \dia21 H7 ($+0.021/0$), $Ra$ 0.8 & Guides the \dia21 h7 rod\\
+Tie-bar holes & 4 $\times$ \dia6.6 on 55 $\times$ 55, position 0.05 & Clamp the barrel between the caps\\
+Surface finish & $Ra$ 1.6 on the marked face, $Ra$ 3.2 elsewhere, ISO 2768-m \cite{iso2768} & Roughness in µm unless individually specified\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The \dia21~H7/h7 pair leaves 0 to 42~µm of diametral clearance \cite{iso286}. At the tight limit there is no guaranteed running clearance. The size tolerances alone do not control the relative positions of the bore axes \cite{iso1101}.
+
+The model places the four holes 7.50~mm from the adjacent edges. The pitch is $70-2(7.50)=55$~mm in both directions. With the CAM origin at the centre, the hole coordinates are $X,Y=\pm27.50$~mm, as posted. The drawing gives a 9.90~mm nominal seat depth, leaving $25-9.90-9.53=5.57$~mm of guide length. The 15~December CAM programme still gives $25-15=10.00$~mm for the seat and leaves 5.47~mm of guide, a 0.10~mm difference from nominal (Section~\ref{sec:check}). The title block gives a general linear tolerance of $\pm0.2$~mm. The depth difference alone therefore does not prove the part would fail inspection. I would still target the nominal depth to preserve the guide length.
+
+The rod drawing (Figure~\ref{fig:rod-drawing}) now specifies 6061-T6, matching the studies in Section~\ref{sec:fem}. It gives the spigot diameter as \dia12 and its length as 7~mm. The R0.5 fillet used in the analysis comes from the model. The assembly drawing (Figures~\ref{fig:asm1} and~\ref{fig:asm2}) lists materials for items~12 and~20 that conflict with the SMC catalogue, which identifies both as metal fittings \cite{smc_kqb2}.
+
+\subsection{Seals}
+\label{sec:seals}
+In the section view the piston O-rings cut into the barrel wall. SOLIDWORKS allows this because the rings are rigid bodies. A real ring must fit between the bottom of the groove and the barrel, so the gland depth fixes its squeeze. With a cord diameter $w$ and a gland depth $L$,
+\begin{equation}
+\text{squeeze}=1-\frac{L}{w}.
+\label{eq:squeeze}
+\end{equation}
+The air piston has a groove bottom of \dia71.35 in a \dia75 barrel, so $L=1.825$~mm and the 2.65~mm cord is squeezed by 31\,\%. On the water piston $L$ is 1.00~mm and the squeeze is 62\,\%. For comparison, Parker's dynamic metric gland has a nominal squeeze of 17\,\% at this cord size \cite[p.~5-31]{parker}. The cord section is $\pi(2.65)^2/4=5.52$~mm$^2$. The nominal area in the air groove is $\pi(1.325)^2/2+2.65(0.5)=4.08$~mm$^2$. This gives 135\,\% nominal fill even before tolerances. Figure~\ref{fig:gland} shows why both grooves would force rubber into the running clearance.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cad/gland}
+\caption[O-ring glands as modelled and as proposed]{O-ring glands drawn to one scale, with the barrel wall at the top and the recess of the piston at the bottom. Red marks the part of the free cord that overlaps the wall.}\label{fig:gland}
+\end{figure}
+
+The same chart gives a depth of 2.20~mm and a width of 3.60~mm for a 2.65~mm cord in a moving gland \cite[p.~5-31]{parker}. The groove bottoms become \dia70.6 and \dia45.6, with 17\,\% squeeze and 70\,\% fill. The rings must also be smaller, for example 69 $\times$ 2.65 and 45 $\times$ 2.65 instead of 73 and 48.7. Cutting those grooves directly into the current pistons would leave only 0.3~mm of metal between each groove and the internal recess. Reducing the recess diameters from 70 and 45~mm to 66 and 41~mm would leave 2.3~mm instead. The piston-to-barrel clearance of 0.5~mm per side should also come down, because a ring under pressure flows into the gap.
+
+The rod seal raises a different question. \texttt{SKF\_8060} is an inch-size oil seal for a 0.813~in (20.65~mm) rotating shaft, with a pressure tolerance of 10~psi, about 0.07~MPa \cite{skf}. Here the rod is \dia21, it slides and chamber~B reaches 0.60~MPa. ISO 6194-1 covers low-pressure rotary applications \cite{iso6194}. A pneumatic rod seal is needed. Its housing, rod diameter and running clearance should be decided together.
+
+\subsection{Frame, ports and mounting plate}
+\label{sec:frame}
+Dividing the 2651~N thrust equally between the four long bars gives 663~N per bar, or $663/20.1=33$~MPa on the M6 tensile area, before preload. To screen the plate stiffness I used a cantilever strip of width $b=100$~mm, thickness $t=10$~mm and length $a=(80-55)/2=12.5$~mm. With $q=663$~N and $I=bt^3/12$,
+\begin{equation}
+\sigma=\frac{6qa}{bt^2}=4.97~\mathrm{MPa},\qquad
+\delta=\frac{qa^3}{3EI}.
+\end{equation}
+The plasticised PVC library value $E=6$~MPa gives $\delta=8.63$~mm. A 10~mm plate bending by nearly its own thickness is already outside the range of this small-deflection calculation. With $E=69$~GPa the same calculation gives $0.00075$~mm. I would evaluate a 6061 plate with local bearing and check retention in both directions.
+
+The tee has an R~1/2 external thread. Its basic major diameter at the gauge plane is 20.955~mm \cite{iso7}. The plain \dia21~H7 guide bore cannot retain that thread. The projected load over the opening is $1.35\pi(21)^2/4=468$~N. A separate outlet cap needs a boss with enough material for engagement and sealing. The existing bore and seal counterbore cannot simply be tapped.
+
+The space behind the water piston has no vent. As an estimate, take a 2.9~mm minimum gap and an 11~mm deep recess. The annular swept area is $A_b=\pi(50^2-21^2)/4=1617$~mm$^2$. Using the numerical value of $A_b$ in mm$^2$, the limiting volumes are
+\begin{equation}
+\begin{aligned}
+V_0&=\big[2.9 A_b+11\pi(45^2-21^2)/4\big]\,\mathrm{mm^3}=18.37~\mathrm{cm^3},\\
+V_1&=V_0+89 A_b\,\mathrm{mm^3}=162.3~\mathrm{cm^3}.
+\end{aligned}
+\end{equation}
+If this chamber fills at atmospheric pressure at $V_1$ and then seals, isothermal compression gives $p_g=p_0(V_1/V_0-1)=0.794$~MPa and $F_b=p_g A_b=1283$~N using unrounded values. Air trapped initially at $V_0$ would follow a different pressure history. The inner cap needs a vent and drain sized for the actual piston speed.

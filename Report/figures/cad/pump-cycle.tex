@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+  flow/.style={draw=black,line width=0.7pt,-{Latex[length=2mm]}},
+  move/.style={draw=black,line width=1.3pt,-{Latex[length=2.8mm]}}]
+  % Section B-B at the two ends of the 89 mm stroke, 140 mm wide.
+  \foreach \y/\file/\name in {44/stroke-suction/{(a) Suction},0/stroke-delivery/{(b) Delivery}} {
+    \node[anchor=south west,inner sep=0pt] at (0,\y) {\includegraphics[width=140mm]{figures/cad/\file.png}};
+    \node[anchor=north west,inner sep=0pt] at (0,\y-1.5) {\name};
+  }
+  \node at (13,64) {A}; \node at (40,64) {B};
+  \node at (22,20) {A}; \node at (51.7,20) {B};
+  \draw[flow] (15.2,68) -- (15.2,74) node[above] {air out};
+  \draw[flow] (48,74) node[above] {compressed air in} -- (48,68);
+  \draw[flow] (15.2,30) node[above] {compressed air in} -- (15.2,24);
+  \draw[flow] (48,24) -- (48,30) node[above] {air out};
+  \draw[move] (86,57.8) -- (74,57.8);
+  \draw[move] (62,13.8) -- (74,13.8);
+  \node[align=center] at (115.5,57.8) {water};
+  \draw[flow] (136.5,42) node[below] {water in} -- (136.5,52);
+  \draw[flow] (136.5,17.5) -- (136.5,30) node[above] {water out};
+\end{tikzpicture}

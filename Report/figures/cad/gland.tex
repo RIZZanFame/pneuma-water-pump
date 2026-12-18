@@ -1,0 +1,30 @@
+% O-ring glands to one scale, y = 0 on the barrel wall (mm).
+\begin{tikzpicture}[x=7.4mm,y=7.4mm,font=\footnotesize,part/.style={draw=PumpInk,line width=.55pt}]
+\newcommand{\Wall}{\path[fill=black!12] (-2.7,0) rectangle (2.7,1.9); \draw[part] (-2.7,0) -- (2.7,0);}
+\begin{scope}
+  \Wall
+  \path[fill=PumpAir!16,part] (-2.7,-.5) -- (-1.325,-.5) arc (180:360:1.325) -- (2.7,-.5) -- (2.7,-2.5) -- (-2.7,-2.5) -- cycle;
+  \path[fill=black!55,fill opacity=.55,draw=PumpInk] (0,-.5) circle (1.325);
+  \begin{scope}\clip (-2.7,0) rectangle (2.7,1.9); \path[fill=ProjectRed!75] (0,-.5) circle (1.325);\end{scope}
+  \node at (0,-3.05) {(a) Air piston, as modelled};
+  \node at (0,-3.65) {squeeze 31\,\%, fill 135\,\%};
+\end{scope}
+\begin{scope}[xshift=47mm]
+  \Wall
+  \path[fill=PumpAir!16,part] (-2.7,-.5) -- (-.866,-.5) arc (210:330:1) -- (2.7,-.5) -- (2.7,-2.5) -- (-2.7,-2.5) -- cycle;
+  \path[fill=black!55,fill opacity=.55,draw=PumpInk] (0,.325) circle (1.325);
+  \begin{scope}\clip (-2.7,0) rectangle (2.7,1.9); \path[fill=ProjectRed!75] (0,.325) circle (1.325);\end{scope}
+  \node at (0,-3.05) {(b) Water piston, as modelled};
+  \node at (0,-3.65) {squeeze 62\,\%, fill above 300\,\%};
+\end{scope}
+\begin{scope}[xshift=94mm]
+  \Wall
+  \path[fill=PumpAir!16,part] (-2.7,-.06) -- (-1.8,-.06) -- (-1.8,-2.2) -- (1.8,-2.2) -- (1.8,-.06) -- (2.7,-.06) -- (2.7,-2.5) -- (-2.7,-2.5) -- cycle;
+  \path[fill=black!55,fill opacity=.55,draw=PumpInk] (0,-1.1) ellipse [x radius=1.595,y radius=1.1];
+  \draw[<->,line width=.4pt] (2.15,0) -- (2.15,-2.2) node[midway,fill=PumpAir!16,inner sep=.6pt] {2.20};
+  \draw[<->,line width=.4pt] (-1.8,.45) -- (1.8,.45) node[midway,fill=black!12,inner sep=.6pt] {3.60};
+  \draw[line width=.3pt] (-1.8,0) -- (-1.8,.6) (1.8,0) -- (1.8,.6);
+  \node at (0,-3.05) {(c) Proposed for both pistons};
+  \node at (0,-3.65) {squeeze 17\,\%, fill 70\,\%};
+\end{scope}
+\end{tikzpicture}
